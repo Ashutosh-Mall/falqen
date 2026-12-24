@@ -1,0 +1,15 @@
+services:
+  auth:
+    build: ./auth
+    env_file: ./auth/.env
+    expose:
+      - "8082"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - auth
+    restart: unless-stopped
