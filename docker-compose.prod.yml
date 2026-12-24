@@ -14,13 +14,18 @@ services:
 
     restart: unless-stopped
 
-  frontend:
-    image: ${DOCKER_USERNAME}/falqen-frontend:${IMAGE_TAG:-latest}
+    frontend:
+      image: ${DOCKER_USERNAME}/falqen-frontend:${IMAGE_TAG:-latest}
 
-    depends_on:
-      - auth
+      depends_on:
+        - auth
 
-    ports:
-      - "80:80"
+      ports:
+        - "80:80"
+        - "443:443"
 
-    restart: unless-stopped
+      volumes:
+        - /etc/letsencrypt:/etc/letsencrypt:ro
+        - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+      restart: unless-stopped
