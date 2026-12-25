@@ -27,9 +27,6 @@ public class GithubAccount {
     @Column(name = "github_username", nullable = false, unique = true, length = 100)
     private String githubUsername;
 
-    @Column(name = "access_token", nullable = false, length = 500)
-    private String accessToken;
-
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 

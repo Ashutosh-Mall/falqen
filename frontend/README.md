@@ -18,7 +18,7 @@ npm run build
 
 ## Docker
 
-The root `docker-compose.yml` starts the frontend and auth service. MySQL remains external. Nginx serves the frontend and forwards `/api/auth/` to the backend.
+The root `docker-compose.yml` starts the frontend and auth service. MySQL remains external. Nginx serves the frontend and forwards `/api/auth/` and `/api/user/` to the backend.
 
 ```sh
 docker compose up --build
@@ -28,10 +28,10 @@ React Router routes fall back to `index.html`. Add another Nginx `upstream` and 
 
 ## Source layout
 
-- `src/pages/` contains the home, authentication, and not-found routes.
-- `src/components/layout/` contains the shared navigation and footer.
-- `src/components/landing/` contains reusable landing-page sections.
-- `src/components/auth/` contains authentication form components.
-- `src/data/` and `src/utils/` hold reusable page content and theme helpers.
-- `src/store/` contains the small Zustand store for shared app state.
-- `src/index.css` loads Tailwind and defines the shared light/dark theme tokens.
+- `src/pages/` contains the public pages and dashboard overview, profile, and repository pages.
+- `src/components/dashboard/` contains the dashboard sidebar, content panel, and protected layout.
+- Profile and repository pages fetch their `/api/user/` data directly and cache responses in local storage.
+- `src/components/` contains the shared navigation, footer, home sections, and authentication form.
+- `src/data/content.js` contains editable home-page content arrays.
+- `src/api/refreshToken.js` sends the refresh-token request. Auth pages send login/signup requests and save auth data in local storage.
+- `src/components/AuthRefresh.jsx` refreshes the access token one minute before it expires.

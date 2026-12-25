@@ -1,37 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-page: #141412;
-  --color-surface: #1b1b18;
-  --color-soft: #22221f;
-  --color-ink: #f2f0e9;
-  --color-ink-soft: #cfcdc4;
-  --color-muted: #96948a;
-  --color-line: #30302b;
-  --color-line-strong: #41413a;
-  --color-accent: #a89cff;
-  --color-accent-soft: #2e2a41;
-  --color-green: #88b99a;
-  --color-peach: #efa47e;
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "Manrope", sans-serif;
-  --font-mono: "DM Mono", monospace;
-}
-
 :root {
-  color-scheme: dark;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-white: #14251b;
+  --color-slate-50: #0c1711;
+  --color-slate-200: #294032;
+  --color-slate-300: #3a5543;
+  --color-slate-600: #a4b9a9;
+  --color-slate-700: #cad9ce;
+  --color-slate-800: #d7e5db;
+  --color-slate-900: #e4efe7;
+  --color-slate-950: #f0f7f2;
+  --color-indigo-50: #1b3827;
+  --color-indigo-100: #284a34;
+  --color-indigo-600: #86efac;
+  --color-indigo-700: #22c55e;
+  --color-indigo-800: #16a34a;
 }
 
-@layer base {
-  body {
-    min-width: 320px;
-    background: var(--color-page);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-  }
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+  font-family: Arial, sans-serif;
 }
+

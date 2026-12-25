@@ -3,7 +3,6 @@ CREATE TABLE github_accounts (
                                  user_id BIGINT NOT NULL,
                                  github_user_id BIGINT NOT NULL,
                                  github_username VARCHAR(100) NOT NULL,
-                                 access_token VARCHAR(500) NOT NULL,
 
                                  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
